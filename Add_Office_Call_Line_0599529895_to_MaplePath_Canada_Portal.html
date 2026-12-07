@@ -1,0 +1,2097 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MaplePath Canada | Travel, Work & Visa Support Portal</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        // Configure Tailwind font families and MaplePath brand color palette
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        maple: {
+                            50: '#fef2f2',
+                            100: '#fee2e2',
+                            200: '#fecaca',
+                            500: '#ef4444',
+                            600: '#dc2626',
+                            700: '#b91c1c',
+                            800: '#991b1b',
+                            900: '#7f1d1d',
+                            950: '#450a0a',
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        /* Custom scrollbar styling */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f8fafc; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        /* Hero background gradient and subtle dot grid pattern */
+        .hero-bg {
+            background: linear-gradient(125deg, rgba(69, 10, 10, 0.94) 0%, rgba(153, 27, 27, 0.88) 55%, rgba(185, 28, 28, 0.80) 100%);
+        }
+        .maple-pattern {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased flex flex-col min-h-screen selection:bg-maple-600 selection:text-white">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-3 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+            <div class="hidden sm:flex items-center gap-4 text-slate-400">
+                <span class="flex items-center gap-1.5">
+                    <i data-lucide="map-pin" class="w-3.5 h-3.5 text-maple-500"></i>
+                    <span>Head Office: Abelenkpe, near Canadian Visa Application Center (Accra)</span>
+                </span>
+                <span class="text-slate-600">•</span>
+                <a href="tel:0599529895" class="flex items-center gap-1.5 text-slate-200 hover:text-white font-semibold transition-colors">
+                    <i data-lucide="phone-call" class="w-3.5 h-3.5 text-emerald-400"></i>
+                    <span>Call Line: 0599529895</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sticky Navigation Header (Privacy rule: never shows personal name or "Registered" label) -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Brand Logo -->
+                <a href="#" onclick="switchView('landing'); return false;" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-maple-600 to-maple-800 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+                        <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 1L9.5 6.5L5 5.5L6.5 10.5L2 12.5L5.5 15L4.5 18.5L11 17.5V23H13V17.5L19.5 18.5L18.5 15L22 12.5L17.5 10.5L19 5.5L14.5 6.5L12 1Z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="font-display font-extrabold text-xl tracking-tight text-slate-900 leading-none">MAPLEPATH</span>
+                            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-maple-100 text-maple-700 uppercase">Canada</span>
+                        </div>
+                        <span class="text-[11px] font-semibold tracking-wider uppercase text-slate-500 block mt-0.5">Travel & Work Support</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-6">
+                    <button type="button" onclick="navigateToSection('trades-section')" class="text-sm font-semibold text-slate-700 hover:text-maple-700 transition-colors">Work in Canada (15 Trades)</button>
+                    <button type="button" onclick="navigateToSection('benefits-section')" class="text-sm font-medium text-slate-600 hover:text-maple-700 transition-colors">Package Benefits</button>
+                    <button type="button" onclick="navigateToSection('contract-section')" class="text-sm font-medium text-slate-600 hover:text-maple-700 transition-colors">5-Year Contract</button>
+                    <button type="button" onclick="navigateToSection('terms-section')" class="text-sm font-medium text-slate-600 hover:text-maple-700 transition-colors">Terms & Conditions</button>
+                </nav>
+
+                <!-- Auth & Portal Actions -->
+                <div class="flex items-center gap-3">
+                    <!-- Logged Out Controls -->
+                    <div id="nav-logged-out" class="flex items-center gap-2.5">
+                        <button type="button" onclick="openAuthModal('login')" class="px-4 py-2.5 text-sm font-semibold text-slate-700 hover:text-maple-700 hover:bg-maple-50 rounded-xl transition-colors">
+                            Sign In
+                        </button>
+                        <button type="button" id="header-register-btn" onclick="openAuthModal('register')" class="px-5 py-2.5 text-sm font-semibold text-white bg-maple-600 hover:bg-maple-700 rounded-xl shadow-sm transition-all flex items-center gap-2">
+                            <i data-lucide="user-plus" class="w-4 h-4"></i>
+                            <span>Register</span>
+                        </button>
+                    </div>
+
+                    <!-- Logged In Controls (Generic session label only; no personal name or "Registered") -->
+                    <div id="nav-logged-in" class="hidden flex items-center gap-2.5 sm:gap-3">
+                        <button type="button" onclick="switchView('portal')" id="nav-portal-btn" class="px-4 py-2.5 rounded-xl bg-maple-50 hover:bg-maple-100 text-maple-800 border border-maple-200 text-sm font-bold flex items-center gap-2 transition-colors">
+                            <i data-lucide="layout-dashboard" class="w-4 h-4 text-maple-600"></i>
+                            <span>Applicant Account</span>
+                            <span id="nav-status-pill" class="px-2 py-0.5 text-[10px] rounded-full bg-emerald-600 text-white uppercase">Active Session</span>
+                        </button>
+                        <button type="button" onclick="logoutUser()" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 hover:text-maple-700 border border-slate-200 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-colors" title="Sign Out">
+                            <i data-lucide="log-out" class="w-4 h-4"></i>
+                            <span>Sign Out</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN SPA VIEWPORT -->
+    <main class="flex-grow">
+
+        <!-- ===================================================================== -->
+        <!-- VIEW 1: LANDING PAGE                                                  -->
+        <!-- ===================================================================== -->
+        <div id="view-landing" class="block">
+
+            <!-- Hero Section -->
+            <section class="relative overflow-hidden bg-maple-950 text-white">
+                <div class="absolute inset-0">
+                    <img src="https://images.unsplash.com/photo-1517935706615-2717063c2225?auto=format&fit=crop&w=2000&q=80"
+                         onerror="this.src='https://placehold.co/1920x900/7f1d1d/ffffff?text=Canada+Travel+%26+Work+Sponsorship'"
+                         alt="Toronto Canada Skyline" class="w-full h-full object-cover object-center opacity-35">
+                    <div class="hero-bg maple-pattern absolute inset-0"></div>
+                </div>
+
+                <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                        <div class="lg:col-span-7">
+                            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-maple-100 text-xs font-semibold tracking-wide uppercase mb-6 backdrop-blur-sm">
+                                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                                5-Year Canadian Work & Travel Visa Program
+                            </div>
+                            <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-6">
+                                Achieve Your Dream of <span class="text-maple-200 underline decoration-maple-500 decoration-4 underline-offset-8">Working & Living</span> in Canada
+                            </h1>
+                            <p class="text-lg text-slate-200 leading-relaxed mb-8 max-w-2xl">
+                                We support qualified applicants traveling to Canada with <strong>Visa sponsorship, Flight tickets, Feeding, and Accommodation</strong>. Repay documentation & travel sponsorship through a <strong>30% salary deduction for 1 year</strong> under a <strong>5-year Visa contract</strong>.
+                            </p>
+
+                            <div class="flex flex-col sm:flex-row gap-4">
+                                <button type="button" onclick="handleRequestFormCTA()" class="px-8 py-4 rounded-xl bg-white hover:bg-slate-100 text-maple-800 font-extrabold text-base shadow-xl flex items-center justify-center gap-2.5 transition-all transform hover:-translate-y-0.5">
+                                    <span>Register & Request Form</span>
+                                    <i data-lucide="arrow-right" class="w-5 h-5 text-maple-600"></i>
+                                </button>
+                                <button type="button" onclick="navigateToSection('trades-section')" class="px-7 py-4 rounded-xl bg-maple-900/60 hover:bg-maple-900/80 border border-white/25 text-white font-semibold text-base flex items-center justify-center gap-2 transition-all">
+                                    <i data-lucide="briefcase" class="w-4 h-4 text-maple-300"></i>
+                                    <span>Explore 15 Open Trades</span>
+                                </button>
+                            </div>
+
+                            <p class="text-xs text-maple-200/80 mt-4 flex items-center gap-2">
+                                <i data-lucide="user-check" class="w-3.5 h-3.5"></i>
+                                <span>Simple 2-Step Process: Register your account first, then request and complete your application form.</span>
+                            </p>
+                        </div>
+
+                        <!-- Quick Summary Card -->
+                        <div class="lg:col-span-5">
+                            <div class="bg-white text-slate-800 rounded-3xl p-7 shadow-2xl border border-slate-100">
+                                <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-100">
+                                    <div>
+                                        <span class="text-xs font-bold uppercase tracking-wider text-maple-600">Program Highlights</span>
+                                        <h3 class="font-display text-xl font-bold text-slate-900">Sponsorship Summary</h3>
+                                    </div>
+                                    <div class="w-10 h-10 rounded-full bg-maple-50 text-maple-600 flex items-center justify-center font-bold">
+                                        CA
+                                    </div>
+                                </div>
+
+                                <ul class="space-y-3.5 text-sm mb-6">
+                                    <li class="flex items-center justify-between py-2 px-3 rounded-xl bg-slate-50">
+                                        <span class="text-slate-600 flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i> Visa & Flight Ticket</span>
+                                        <span class="font-bold text-emerald-700">Included</span>
+                                    </li>
+                                    <li class="flex items-center justify-between py-2 px-3 rounded-xl bg-slate-50">
+                                        <span class="text-slate-600 flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i> Feeding & Accommodation</span>
+                                        <span class="font-bold text-emerald-700">Included</span>
+                                    </li>
+                                    <li class="flex items-center justify-between py-2 px-3 rounded-xl bg-slate-50">
+                                        <span class="text-slate-600 flex items-center gap-2"><i data-lucide="briefcase" class="w-4 h-4 text-maple-600"></i> Contract Duration</span>
+                                        <span class="font-bold text-slate-900">5 Years Visa Contract</span>
+                                    </li>
+                                    <li class="flex items-center justify-between py-2 px-3 rounded-xl bg-slate-50">
+                                        <span class="text-slate-600 flex items-center gap-2"><i data-lucide="percent" class="w-4 h-4 text-maple-600"></i> Repayment Plan</span>
+                                        <span class="font-bold text-slate-900">30% Salary (1st Year Only)</span>
+                                    </li>
+                                    <li class="flex items-center justify-between py-2 px-3 rounded-xl bg-emerald-50 border border-emerald-200">
+                                        <span class="text-emerald-950 font-semibold flex items-center gap-2"><i data-lucide="file-text" class="w-4 h-4 text-emerald-700"></i> Application Form</span>
+                                        <span class="font-display font-extrabold text-sm text-emerald-800">Register & Request</span>
+                                    </li>
+                                </ul>
+
+                                <button type="button" onclick="handleRequestFormCTA()" class="w-full py-3.5 rounded-xl bg-maple-600 hover:bg-maple-700 text-white font-bold text-sm shadow-md transition-all">
+                                    Register & Request Application Form
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- WORK IN CANADA — AVAILABLE TRADES & SALARY SCALE -->
+            <section id="trades-section" class="py-20 bg-white border-b border-slate-200">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <!-- Section Header & Summary Stats -->
+                    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+                        <div>
+                            <span class="text-xs font-bold tracking-widest uppercase text-maple-600">Employment Openings & Pay Scale</span>
+                            <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 mt-1.5">WORK IN CANADA — Available Trades & Salary</h2>
+                            <p class="text-slate-600 mt-2 max-w-2xl text-sm sm:text-base">
+                                Browse all 15 Canadian employment trades below. Select any role to pre-fill your application, register your account, and request your form.
+                            </p>
+                        </div>
+
+                        <!-- Total Summary Badges -->
+                        <div class="flex flex-wrap items-center gap-3 shrink-0">
+                            <div class="px-4 py-3 rounded-2xl bg-maple-50 border border-maple-200 flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-maple-600 text-white flex items-center justify-center font-display font-extrabold text-base">
+                                    213
+                                </div>
+                                <div>
+                                    <span class="text-[11px] font-bold uppercase tracking-wider text-maple-700 block">Total Open Quota</span>
+                                    <span class="text-xs font-semibold text-slate-700">Across 15 Trades</span>
+                                </div>
+                            </div>
+                            <div class="px-4 py-3 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center">
+                                    <i data-lucide="dollar-sign" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-800 block">Monthly Salary Scale</span>
+                                    <span class="text-xs font-extrabold text-slate-900">$1,500 – $4,500 USD</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Search & Category Filter Controls -->
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 mb-6 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+                        <div class="relative flex-1 max-w-md">
+                            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                            <input type="text" id="trade-search-input" oninput="filterTradesDirectory()" placeholder="Search trade (e.g. Driver, Caregiver, Butcher, Factory)..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:border-maple-600 outline-none">
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2" id="trade-filter-pills">
+                            <button type="button" onclick="setTradeCategoryFilter('All')" data-cat="All" class="trade-cat-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-maple-600 text-white shadow-sm transition-colors">All (15)</button>
+                            <button type="button" onclick="setTradeCategoryFilter('Agriculture & Food')" data-cat="Agriculture & Food" class="trade-cat-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:border-maple-300 transition-colors">Agriculture & Food</button>
+                            <button type="button" onclick="setTradeCategoryFilter('Industrial & Logistics')" data-cat="Industrial & Logistics" class="trade-cat-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:border-maple-300 transition-colors">Industrial & Logistics</button>
+                            <button type="button" onclick="setTradeCategoryFilter('Hospitality & Care')" data-cat="Hospitality & Care" class="trade-cat-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:border-maple-300 transition-colors">Hospitality & Care</button>
+                            <button type="button" onclick="setTradeCategoryFilter('Services & Support')" data-cat="Services & Support" class="trade-cat-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:border-maple-300 transition-colors">Services & Support</button>
+                        </div>
+                    </div>
+
+                    <!-- Responsive Trades Table (Desktop) & Cards (Mobile) -->
+                    <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+                        <div class="hidden md:block overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-slate-900 text-white text-xs uppercase tracking-wider">
+                                        <th class="py-4 px-6 font-bold w-20">S.N</th>
+                                        <th class="py-4 px-6 font-bold">Trade / Job Role</th>
+                                        <th class="py-4 px-6 font-bold">Sector</th>
+                                        <th class="py-4 px-6 font-bold text-center">QTY (Slots)</th>
+                                        <th class="py-4 px-6 font-bold">Monthly Salary</th>
+                                        <th class="py-4 px-6 font-bold text-right">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="trades-table-body" class="divide-y divide-slate-200 text-sm"></tbody>
+                            </table>
+                        </div>
+
+                        <div id="trades-mobile-cards" class="md:hidden divide-y divide-slate-200"></div>
+
+                        <div id="trades-empty-state" class="hidden p-10 text-center">
+                            <p class="text-sm font-semibold text-slate-700">No trades matched your search filter.</p>
+                            <button type="button" onclick="resetTradeFilters()" class="mt-3 px-4 py-2 rounded-xl bg-maple-50 text-maple-700 text-xs font-bold hover:bg-maple-100">Reset Filters</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Core Package Benefits Section -->
+            <section id="benefits-section" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-14">
+                    <span class="text-xs font-bold tracking-widest uppercase text-maple-600">What We Cover</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 mt-2">Comprehensive Canada Relocation Support</h2>
+                    <p class="text-slate-600 mt-3">Our program covers upfront travel and settlement essentials so eligible applicants can transition to Canada smoothly.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-white p-7 rounded-2xl border border-slate-200 shadow-sm hover:border-maple-300 transition-all">
+                        <div class="w-12 h-12 rounded-xl bg-maple-50 text-maple-600 flex items-center justify-center mb-5">
+                            <i data-lucide="stamp" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-slate-900 mb-2">Visa Sponsorship</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">Documentation preparation and sponsorship support for a 5-year Canadian employment visa contract.</p>
+                    </div>
+
+                    <div class="bg-white p-7 rounded-2xl border border-slate-200 shadow-sm hover:border-maple-300 transition-all">
+                        <div class="w-12 h-12 rounded-xl bg-maple-50 text-maple-600 flex items-center justify-center mb-5">
+                            <i data-lucide="plane" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-slate-900 mb-2">Flight Tickets Covered</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">Flight ticket arranged toward your Canadian work placement upon approval.</p>
+                    </div>
+
+                    <div class="bg-white p-7 rounded-2xl border border-slate-200 shadow-sm hover:border-maple-300 transition-all">
+                        <div class="w-12 h-12 rounded-xl bg-maple-50 text-maple-600 flex items-center justify-center mb-5">
+                            <i data-lucide="utensils" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-slate-900 mb-2">Feeding Support</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">Structured feeding and meal arrangements provided as part of the relocation package.</p>
+                    </div>
+
+                    <div class="bg-white p-7 rounded-2xl border border-slate-200 shadow-sm hover:border-maple-300 transition-all">
+                        <div class="w-12 h-12 rounded-xl bg-maple-50 text-maple-600 flex items-center justify-center mb-5">
+                            <i data-lucide="home" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-slate-900 mb-2">Accommodation Provided</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">Accommodation arranged in advance so you have housing ready upon arrival in Canada.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5-Year Contract & 30% Repayment Breakdown -->
+            <section id="contract-section" class="py-20 bg-white border-y border-slate-200">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                        <div class="lg:col-span-6">
+                            <span class="text-xs font-bold tracking-widest uppercase text-maple-600">Repayment Structure</span>
+                            <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 mt-2 mb-4">5-Year Visa Contract & 30% First-Year Deduction</h2>
+                            <p class="text-slate-600 leading-relaxed mb-6">
+                                Under the <strong>5-year Visa contract</strong>, documentation, flight tickets, feeding, and accommodation expenses covered by the company are recovered by deducting <strong>30% out of your salary for one year</strong> once employed.
+                            </p>
+
+                            <div class="space-y-4">
+                                <div class="flex items-start gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                                    <div class="w-10 h-10 rounded-xl bg-maple-600 text-white font-display font-bold flex items-center justify-center shrink-0">
+                                        Yr 1
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-slate-900 text-sm">30% Salary Deduction for 1 Year</h4>
+                                        <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">30% of your monthly salary ($1,500–$4,500 scale) goes toward paying back what the company spent on your documentation, flight, feeding, and accommodation; you retain 70%.</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                                    <div class="w-10 h-10 rounded-xl bg-slate-900 text-white font-display font-bold flex items-center justify-center shrink-0">
+                                        Yrs 2–5
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-slate-900 text-sm">Remaining 4 Years of 5-Year Visa Contract</h4>
+                                        <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">After the first-year 30% repayment period finishes, your salary deduction stops under the terms of the 5-year Visa contract.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Interactive Salary & 30% Deduction Estimator -->
+                        <div class="lg:col-span-6">
+                            <div class="bg-slate-900 text-white rounded-3xl p-7 sm:p-8 shadow-xl">
+                                <div class="flex items-center justify-between mb-5">
+                                    <h3 class="font-display text-xl font-bold flex items-center gap-2">
+                                        <i data-lucide="calculator" class="w-5 h-5 text-maple-500"></i>
+                                        <span>30% First-Year Deduction Estimator</span>
+                                    </h3>
+                                    <span class="px-2.5 py-1 rounded-lg bg-maple-600/30 border border-maple-500/40 text-maple-300 text-xs font-bold">$1,500 – $4,500</span>
+                                </div>
+
+                                <div class="p-4 rounded-2xl bg-slate-800/90 border border-slate-700 mb-6">
+                                    <div class="flex justify-between items-center mb-2">
+                                        <label for="salary-slider" class="text-xs font-semibold text-slate-300 uppercase tracking-wider">Monthly Salary ($1,500 – $4,500)</label>
+                                        <span id="est-gross-display" class="font-display text-2xl font-extrabold text-white">$2,500<span class="text-xs font-normal text-slate-400">/mo</span></span>
+                                    </div>
+                                    <input type="range" id="salary-slider" min="1500" max="4500" step="100" value="2500" oninput="updateSalaryEstimator(this.value)" class="w-full accent-maple-500 cursor-pointer h-2 bg-slate-700 rounded-lg">
+                                    <div class="flex justify-between text-[11px] text-slate-400 mt-1.5 font-mono">
+                                        <span>$1,500 Min</span>
+                                        <span>$3,000 Mid</span>
+                                        <span>$4,500 Max</span>
+                                    </div>
+                                </div>
+
+                                <div class="mb-6">
+                                    <div class="flex justify-between text-sm font-semibold mb-1.5">
+                                        <span>Year 1 (12 Months)</span>
+                                        <span class="text-emerald-400">70% Retained: <strong id="est-yr1-net">$1,750/mo</strong></span>
+                                    </div>
+                                    <div class="w-full h-4 bg-slate-800 rounded-full overflow-hidden flex">
+                                        <div class="bg-maple-600 h-full" style="width: 30%"></div>
+                                        <div class="bg-emerald-500 h-full" style="width: 70%"></div>
+                                    </div>
+                                    <div class="flex justify-between text-xs text-slate-400 mt-1.5">
+                                        <span>30% Deduction: <strong id="est-yr1-deduct" class="text-maple-300">$750/mo</strong></span>
+                                        <span>70% Remaining</span>
+                                    </div>
+                                </div>
+
+                                <div class="mb-7">
+                                    <div class="flex justify-between text-sm font-semibold mb-1.5">
+                                        <span>Years 2 – 5 (Months 13 – 60)</span>
+                                        <span class="text-emerald-400">100% Base: <strong id="est-yr2-net">$2,500/mo</strong></span>
+                                    </div>
+                                    <div class="w-full h-4 bg-slate-800 rounded-full overflow-hidden flex">
+                                        <div class="bg-emerald-500 h-full w-full"></div>
+                                    </div>
+                                    <div class="text-xs text-slate-400 mt-1.5">
+                                        Annualized base at selected rate: <strong id="est-yr2-annual" class="text-white">$30,000/yr</strong> across remaining contract years.
+                                    </div>
+                                </div>
+
+                                <div class="pt-4 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+                                    <span>Contract Term: <strong class="text-white">5 Years</strong></span>
+                                    <span>Program: <strong class="text-emerald-400">Registration & Form Request</strong></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TERMS AND CONDITIONS SECTION -->
+            <section id="terms-section" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-white rounded-3xl border-2 border-maple-200 shadow-lg overflow-hidden">
+                    <div class="bg-maple-700 px-6 sm:px-10 py-6 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-maple-200">Mandatory Applicant Guidelines</span>
+                            <h2 class="font-display text-2xl sm:text-3xl font-bold mt-1">Terms and Conditions</h2>
+                        </div>
+                        <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-maple-900/60 border border-maple-400/30 text-xs font-semibold">
+                            <i data-lucide="alert-circle" class="w-4 h-4 text-amber-300"></i>
+                            Applicant Guidelines
+                        </span>
+                    </div>
+
+                    <div class="p-6 sm:p-10 space-y-6">
+                        <div class="p-5 rounded-2xl bg-amber-50 border border-amber-200 flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0 mt-0.5">
+                                <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-display font-bold text-amber-950 text-base uppercase tracking-wide">NB: Required Supporting Items</h3>
+                                <p class="text-sm text-amber-900 mt-1 leading-relaxed">
+                                    Applicants requesting the <strong>Employment Application form</strong> should note that supporting items such as <strong>medicals, working ID card, and police report</strong> are part of the standard documentation review process.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200">
+                                <div class="flex items-center gap-2.5 text-maple-700 font-bold text-sm mb-3">
+                                    <i data-lucide="file-check-2" class="w-5 h-5"></i>
+                                    <span>1. Register & Request Form</span>
+                                </div>
+                                <p class="text-sm text-slate-600 leading-relaxed">
+                                    Applicant registers an account first and requests the <strong>soft copy of the company application form</strong> directly from the applicant account portal.
+                                </p>
+                            </div>
+
+                            <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200">
+                                <div class="flex items-center gap-2.5 text-maple-700 font-bold text-sm mb-3">
+                                    <i data-lucide="languages" class="w-5 h-5"></i>
+                                    <span>2. English Language Requirement</span>
+                                </div>
+                                <p class="text-sm text-slate-600 leading-relaxed">
+                                    Applicant <strong>must understand and be able to read and write in the English language</strong>.
+                                </p>
+                            </div>
+
+                            <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200">
+                                <div class="flex items-center gap-2.5 text-maple-700 font-bold text-sm mb-3">
+                                    <i data-lucide="book-open-check" class="w-5 h-5"></i>
+                                    <span>3. Valid Passport Requirement</span>
+                                </div>
+                                <p class="text-sm text-slate-600 leading-relaxed">
+                                    Applicant <strong>must have a valid passport</strong>. If you don’t have it or yours is expired, your process will delay a bit before the company will do it for you.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+                            <p class="text-xs text-slate-500">
+                                Register an account first to request your application form and submit your details.
+                            </p>
+                            <button type="button" onclick="handleRequestFormCTA()" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-maple-600 hover:bg-maple-700 text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2">
+                                <span>Register & Request Form</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Head Office Location & Contact Section -->
+            <section id="office-section" class="py-16 bg-slate-100 border-t border-slate-200">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="bg-white rounded-3xl p-8 sm:p-10 border border-slate-200 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <div class="lg:col-span-7">
+                            <span class="text-xs font-bold tracking-widest uppercase text-maple-600">Head Office Location</span>
+                            <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 mt-1 mb-3">Abelenkpe, near Canadian Visa Application Center</h2>
+                            <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                                Our head office is located at <strong>Abelenkpe, near the Canadian Visa Application Center</strong> in Accra. Complete your online registration and request your form first.
+                            </p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                                <div class="flex items-start gap-3">
+                                    <i data-lucide="map-pin" class="w-5 h-5 text-maple-600 shrink-0 mt-0.5"></i>
+                                    <div>
+                                        <strong class="text-slate-900 block">Head Office</strong>
+                                        <span class="text-slate-600">Abelenkpe, near Canadian Visa Application Center, Accra</span>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-3">
+                                    <i data-lucide="phone-call" class="w-5 h-5 text-maple-600 shrink-0 mt-0.5"></i>
+                                    <div>
+                                        <strong class="text-slate-900 block">Office Call Line</strong>
+                                        <div class="flex flex-wrap items-center gap-2 mt-0.5">
+                                            <a href="tel:0599529895" class="font-mono font-bold text-maple-700 hover:underline">0599529895</a>
+                                            <button type="button" onclick="copyOfficeCallLine()" class="px-2 py-0.5 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-semibold transition-colors">
+                                                Copy Number
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-5">
+                            <div class="rounded-2xl bg-slate-900 text-white p-6 border border-slate-800">
+                                <div class="flex items-center justify-between mb-4">
+                                    <span class="text-xs font-bold uppercase tracking-wider text-maple-400">Applicant Desk</span>
+                                    <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[11px] font-semibold">Open</span>
+                                </div>
+                                <p class="text-sm text-slate-300 mb-5">
+                                    Register first to create your applicant account, then request and complete your application form.
+                                </p>
+                                <button type="button" onclick="openAuthModal('register')" class="w-full py-3 rounded-xl bg-maple-600 hover:bg-maple-700 text-white font-bold text-sm transition-colors">
+                                    Create Applicant Account
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ===================================================================== -->
+        <!-- VIEW 2: APPLICANT ACCOUNT PORTAL & DIGITAL APPLICATION FORM           -->
+        <!-- ===================================================================== -->
+        <div id="view-portal" class="hidden py-12 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Portal Header -->
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 mb-8 border-b border-slate-200">
+                <div>
+                    <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-maple-600 mb-1">
+                        <i data-lucide="shield-check" class="w-4 h-4"></i> Applicant Account
+                    </div>
+                    <h1 class="font-display text-3xl font-bold text-slate-900">Canada Sponsorship & Application Portal</h1>
+                    <p class="text-sm text-slate-600 mt-1">Request your application form, monitor authority approval status, and complete your application details.</p>
+                </div>
+                <button type="button" onclick="switchView('landing')" class="self-start md:self-auto px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-sm font-semibold transition-colors">
+                    View Program & Trades
+                </button>
+            </div>
+
+            <!-- Generic Portal Banner (Privacy rule: no personal name or "Registered" label) -->
+            <div class="bg-slate-900 text-white rounded-3xl p-6 sm:p-8 mb-8 shadow-md grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+                <div class="md:col-span-2 flex items-center gap-4">
+                    <div class="w-14 h-14 rounded-2xl bg-maple-600 flex items-center justify-center text-white shrink-0">
+                        <i data-lucide="user-check" class="w-7 h-7"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-display text-xl font-bold">Applicant Account</h2>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1">
+                            Active Session • Request your official application form and view authority approval status.
+                        </p>
+                    </div>
+                </div>
+                <div class="bg-slate-800/90 border border-slate-700 rounded-2xl p-4 text-xs">
+                    <span class="text-slate-400 block">Session & Request Status:</span>
+                    <div id="portal-request-badge" class="mt-1 font-bold text-emerald-400">
+                        Active Session • Form Ready to Request
+                    </div>
+                </div>
+            </div>
+
+            <!-- Authority Approved Banner (Displayed when approvalStatus === 'approved') -->
+            <div id="portal-approved-banner" class="hidden bg-emerald-50 border-2 border-emerald-300 rounded-3xl p-6 sm:p-7 mb-8 shadow-sm">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shrink-0 mt-0.5">
+                            <i data-lucide="badge-check" class="w-6 h-6"></i>
+                        </div>
+                        <div class="space-y-1">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-extrabold uppercase tracking-wider">Approved by Authority</span>
+                                <span id="approved-banner-ref" class="font-mono text-xs font-bold text-emerald-900">REQ-000000</span>
+                                <span id="approved-banner-time" class="text-xs text-emerald-700"></span>
+                            </div>
+                            <h3 class="font-display text-lg sm:text-xl font-bold text-emerald-950">Your Application Form Request Has Been Approved</h3>
+                            <p id="approved-banner-note" class="text-xs sm:text-sm text-emerald-900 leading-relaxed">
+                                You may now complete and submit your application form below and prepare your supporting items (medicals, working ID card, police report, and passport details).
+                            </p>
+                        </div>
+                    </div>
+                    <button type="button" onclick="openApprovedNotificationModal()" class="px-4 py-2.5 rounded-xl bg-white hover:bg-emerald-100 text-emerald-900 border border-emerald-300 text-xs font-bold shrink-0 transition-colors self-start lg:self-auto">
+                        View Approval Pop-Up
+                    </button>
+                </div>
+            </div>
+
+            <!-- Form Request Banner Card -->
+            <div id="form-request-card" class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 mb-8 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                <div class="space-y-1.5">
+                    <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Step 1 • Form Request</span>
+                    <h3 class="font-display text-xl font-bold text-slate-900">Request Official Application Form</h3>
+                    <p id="form-request-description" class="text-sm text-slate-600 max-w-2xl">
+                        Click <strong>Request Application Form</strong> to generate your request reference and view the pending authority approval status.
+                    </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-3 shrink-0">
+                    <button type="button" onclick="requestApplicationForm()" id="request-form-btn" class="px-6 py-3.5 rounded-xl bg-maple-600 hover:bg-maple-700 text-white font-bold text-sm shadow-md transition-all flex items-center gap-2">
+                        <i data-lucide="file-plus-2" class="w-4 h-4"></i>
+                        <span>Request Application Form</span>
+                    </button>
+                    <button type="button" onclick="downloadFormRequestSlip()" id="download-slip-btn" class="hidden px-5 py-3.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-sm shadow-sm transition-all flex items-center gap-2">
+                        <i data-lucide="download" class="w-4 h-4"></i>
+                        <span>Download Form Request (.txt)</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Digital Application Form + Processing Tracker -->
+            <div id="portal-form-workspace" class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Left Column: Digital Application Form (7 cols) -->
+                <div class="lg:col-span-7">
+                    <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+                        <div class="bg-maple-50 border-b border-maple-100 px-6 py-5 flex items-center justify-between">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-maple-700">Applicant Application Form</span>
+                                <h3 class="font-display text-lg font-bold text-slate-900">Canada Employment & Visa Application</h3>
+                            </div>
+                            <span id="form-submission-badge" class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">
+                                Pending Approval
+                            </span>
+                        </div>
+
+                        <form id="digital-application-form" onsubmit="submitDigitalApplication(event)" class="p-6 sm:p-8 space-y-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Date of Birth *</label>
+                                    <input type="date" id="app-dob" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-maple-600 outline-none text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Current City / Region *</label>
+                                    <input type="text" id="app-city" required placeholder="e.g. Accra, Cape Coast, Kumasi" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-maple-600 outline-none text-sm">
+                                </div>
+                            </div>
+
+                            <!-- Passport Status Selector with Dynamic Delay Notice -->
+                            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                                <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider">Passport Status *</label>
+                                <select id="app-passport-status" onchange="handlePassportStatusChange()" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-maple-600 outline-none text-sm font-medium">
+                                    <option value="valid">I have a Valid Passport</option>
+                                    <option value="expired_or_none">Expired Passport / No Passport Yet</option>
+                                </select>
+
+                                <div id="passport-number-group">
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Passport Number *</label>
+                                    <input type="text" id="app-passport-number" placeholder="e.g. G2094812" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-maple-600 outline-none text-sm font-mono">
+                                </div>
+
+                                <div id="passport-delay-alert" class="hidden p-3.5 rounded-xl bg-amber-100/80 border border-amber-300 text-xs text-amber-950 flex items-start gap-2.5">
+                                    <i data-lucide="clock-alert" class="w-4 h-4 text-amber-700 shrink-0 mt-0.5"></i>
+                                    <span>
+                                        <strong>Passport Processing Notice:</strong> If you don’t have a valid passport or yours is expired, your process will delay a bit before the company will do it for you.
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Preferred Canadian Job Trade (All 15 Roles) -->
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Selected Trade / Job Role in Canada ($1500-$4500) *</label>
+                                <select id="app-job-sector" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-maple-600 outline-none text-sm font-semibold text-slate-900"></select>
+                            </div>
+
+                            <!-- English Proficiency Confirmation -->
+                            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                                <label class="flex items-start gap-3 cursor-pointer">
+                                    <input type="checkbox" id="app-english-confirm" required class="mt-0.5 w-4 h-4 rounded border-slate-300 text-maple-600 focus:ring-maple-600">
+                                    <span class="text-xs text-slate-700 leading-relaxed">
+                                        <strong>English Language Confirmation *:</strong> I confirm that I understand and am able to read and write in the English language.
+                                    </span>
+                                </label>
+                            </div>
+
+                            <!-- Emergency Next of Kin -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Next of Kin Full Name *</label>
+                                    <input type="text" id="app-kin-name" required placeholder="Full Name" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-maple-600 outline-none text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Next of Kin Phone *</label>
+                                    <input type="tel" id="app-kin-phone" required placeholder="+233 24 000 0000" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-maple-600 outline-none text-sm">
+                                </div>
+                            </div>
+
+                            <button type="submit" id="submit-digital-form-btn" class="w-full py-4 rounded-xl bg-maple-600 hover:bg-maple-700 text-white font-extrabold text-sm shadow-md transition-all">
+                                Submit Application Form
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Right Column: Processing Checklist & Supporting Items Tracker (5 cols) -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm">
+                        <h3 class="font-display text-lg font-bold text-slate-900 mb-1">Applicant Status & Checklist</h3>
+                        <p class="text-xs text-slate-500 mb-5">Form request approval status, application submission, and passport status.</p>
+
+                        <div class="space-y-4">
+                            <div id="tracker-request-box" class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <i data-lucide="hourglass" class="w-5 h-5 text-amber-600 shrink-0"></i>
+                                    <div>
+                                        <span class="text-xs font-bold text-slate-900 block">Application Form Request</span>
+                                        <span class="text-[11px] text-amber-800" id="tracker-request-text">Awaiting form request</span>
+                                    </div>
+                                </div>
+                                <span id="tracker-request-pill" class="px-2.5 py-0.5 rounded-full bg-amber-500 text-white text-[10px] font-bold uppercase">Form Ready</span>
+                            </div>
+
+                            <div id="tracker-form-box" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <i data-lucide="file-edit" class="w-5 h-5 text-slate-500 shrink-0"></i>
+                                    <div>
+                                        <span class="text-xs font-bold text-slate-900 block">Application Form Submission</span>
+                                        <span class="text-[11px] text-slate-600" id="tracker-form-subtext">Pending applicant submission</span>
+                                    </div>
+                                </div>
+                                <span id="tracker-form-pill" class="px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[10px] font-bold uppercase">Pending</span>
+                            </div>
+
+                            <div id="tracker-passport-box" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <i data-lucide="book-open" class="w-5 h-5 text-slate-500 shrink-0"></i>
+                                    <div>
+                                        <span class="text-xs font-bold text-slate-900 block">Passport Verification</span>
+                                        <span class="text-[11px] text-slate-500" id="tracker-passport-subtext">Awaiting form details</span>
+                                    </div>
+                                </div>
+                                <span id="tracker-passport-pill" class="px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[10px] font-bold uppercase">Queued</span>
+                            </div>
+
+                            <div class="pt-3 border-t border-slate-100">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-maple-700 block mb-2.5">NB: Supporting Requirements</span>
+                                <div class="space-y-2.5 text-xs">
+                                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+                                        <span class="font-medium text-slate-700">1. Medicals</span>
+                                        <span class="text-[11px] font-semibold text-amber-700 bg-amber-100 px-2 py-0.5 rounded">Required</span>
+                                    </div>
+                                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+                                        <span class="font-medium text-slate-700">2. Working ID Card</span>
+                                        <span class="text-[11px] font-semibold text-amber-700 bg-amber-100 px-2 py-0.5 rounded">Required</span>
+                                    </div>
+                                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+                                        <span class="font-medium text-slate-700">3. Police Report</span>
+                                        <span class="text-[11px] font-semibold text-amber-700 bg-amber-100 px-2 py-0.5 rounded">Required</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Abelenkpe Office Reminder -->
+                    <div class="bg-maple-950 text-white rounded-3xl p-6">
+                        <div class="flex items-center gap-2 text-maple-300 text-xs font-bold uppercase mb-2">
+                            <i data-lucide="map-pin" class="w-4 h-4"></i> Head Office & Call Line
+                        </div>
+                        <p class="text-xs text-slate-300 leading-relaxed mb-3">
+                            Head office located at <strong>Abelenkpe, near the Canadian Visa Application Center</strong>.
+                        </p>
+                        <div class="flex items-center justify-between gap-2 pt-2 border-t border-maple-900 text-xs">
+                            <a href="tel:0599529895" class="font-mono font-bold text-white hover:text-maple-200 underline">
+                                Call: 0599529895
+                            </a>
+                            <button type="button" onclick="copyOfficeCallLine()" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white font-semibold text-[11px] transition-colors">
+                                Copy Line
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer with Authority Desk button -->
+    <footer class="bg-slate-900 text-slate-400 border-t border-slate-800 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 pb-8 border-b border-slate-800">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-lg bg-maple-600 flex items-center justify-center text-white">
+                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 1L9.5 6.5L5 5.5L6.5 10.5L2 12.5L5.5 15L4.5 18.5L11 17.5V23H13V17.5L19.5 18.5L18.5 15L22 12.5L17.5 10.5L19 5.5L14.5 6.5L12 1Z"/></svg>
+                    </div>
+                    <div>
+                        <span class="font-display font-bold text-white block">MAPLEPATH CANADA</span>
+                        <span class="text-xs text-slate-400">Abelenkpe, near Canadian Visa Application Center • Call Line: <a href="tel:0599529895" class="text-slate-200 hover:underline font-mono">0599529895</a></span>
+                    </div>
+                </div>
+                <button type="button" id="footer-authority-desk-btn" onclick="openAuthorityAuthModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white border border-slate-700 text-xs font-semibold flex items-center gap-2 transition-colors">
+                    <i data-lucide="shield" class="w-3.5 h-3.5 text-maple-400"></i>
+                    <span>Authority Desk</span>
+                </button>
+            </div>
+            <div class="pt-6 text-xs flex flex-col sm:flex-row justify-between gap-4 text-slate-500">
+                <p>&copy; 2026 MaplePath Canada Travel & Work Support. All rights reserved.</p>
+                <p>Applicant Registration & Application Form Request Workflow</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- REGISTRATION / LOGIN MODAL                                            -->
+    <!-- ===================================================================== -->
+    <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-slate-200">
+            <div class="bg-gradient-to-r from-maple-900 to-maple-700 p-6 text-white relative">
+                <button type="button" onclick="closeAuthModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors" aria-label="Close registration modal">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+                <span class="inline-block px-2.5 py-0.5 rounded bg-white/15 text-maple-100 text-[11px] font-bold uppercase tracking-wider mb-2">
+                    Applicant Registration
+                </span>
+                <h3 id="auth-modal-title" class="font-display text-2xl font-bold">Create Applicant Account</h3>
+                <p id="auth-modal-subtitle" class="text-xs text-maple-100 mt-1">Register your details first to request your application form.</p>
+            </div>
+
+            <div id="auth-redirect-notice" class="hidden bg-amber-50 border-b border-amber-200 px-6 py-3 text-xs text-amber-900 flex items-center gap-2">
+                <i data-lucide="info" class="w-4 h-4 text-amber-600 shrink-0"></i>
+                <span id="auth-redirect-text">Please register or sign in first to request your <strong>Application Form</strong>.</span>
+            </div>
+
+            <div class="grid grid-cols-2 border-b border-slate-200 bg-slate-50">
+                <button type="button" id="tab-btn-register" onclick="setAuthMode('register')" class="py-3.5 text-sm font-bold text-maple-700 border-b-2 border-maple-600 bg-white">
+                    Register
+                </button>
+                <button type="button" id="tab-btn-login" onclick="setAuthMode('login')" class="py-3.5 text-sm font-semibold text-slate-500 hover:text-slate-800">
+                    Sign In
+                </button>
+            </div>
+
+            <form id="auth-form" onsubmit="handleAuthFormSubmit(event)" class="p-6 space-y-4">
+                <div id="register-only-fields" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Full Name (as on Passport) *</label>
+                        <input type="text" id="reg-fullname" placeholder="e.g. Kwame Boateng" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-maple-600 outline-none text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Phone Number *</label>
+                        <input type="tel" id="reg-phone" placeholder="e.g. +233 24 555 0199" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-maple-600 outline-none text-sm">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Email Address *</label>
+                    <input type="email" id="reg-email" required placeholder="applicant@example.com" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-maple-600 outline-none text-sm">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Password *</label>
+                    <input type="password" id="reg-password" required minlength="6" placeholder="Minimum 6 characters" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-maple-600 outline-none text-sm">
+                </div>
+
+                <button type="submit" id="auth-submit-btn" class="w-full py-3.5 rounded-xl bg-maple-600 hover:bg-maple-700 text-white font-bold text-sm shadow-md transition-all mt-2">
+                    Register & Continue to Form Request
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- FORM REQUEST POP-UP MODAL ("Pending / Waiting for Approval")          -->
+    <!-- ===================================================================== -->
+    <div id="form-request-popup" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-amber-200">
+            <div class="bg-gradient-to-r from-amber-600 to-amber-500 p-6 text-white relative">
+                <button type="button" onclick="closeFormRequestPopup()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white transition-colors" aria-label="Close pop-up">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+                <div class="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center mb-3">
+                    <i data-lucide="hourglass" class="w-6 h-6 text-white"></i>
+                </div>
+                <span class="inline-block px-2.5 py-0.5 rounded bg-slate-900/25 text-white text-[11px] font-extrabold uppercase tracking-wider mb-1.5">
+                    Pending Authority Review
+                </span>
+                <h3 class="font-display text-2xl font-bold leading-snug">Pending / Waiting for Approval from the Authority</h3>
+            </div>
+
+            <div class="p-6 space-y-4">
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    Your application form request has been recorded and is currently <strong>Pending / Waiting for Approval from the Authority</strong>.
+                </p>
+
+                <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 space-y-2 text-xs">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-semibold text-amber-900">Request Reference ID:</span>
+                        <span id="popup-request-ref" class="font-mono font-extrabold text-amber-950">REQ-000000</span>
+                    </div>
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-semibold text-amber-900">Selected Trade:</span>
+                        <span id="popup-selected-trade" class="font-bold text-slate-900 text-right">Farm Worker</span>
+                    </div>
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-semibold text-amber-900">Current Status:</span>
+                        <span class="px-2 py-0.5 rounded-full bg-amber-500 text-white font-bold uppercase text-[10px]">Waiting for Approval</span>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                    <button type="button" onclick="downloadFormRequestSlip()" class="flex-1 py-3 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors">
+                        <i data-lucide="download" class="w-4 h-4"></i>
+                        <span>Download Slip (.txt)</span>
+                    </button>
+                    <button type="button" onclick="closeFormRequestPopup()" class="flex-1 py-3 px-4 rounded-xl bg-maple-600 hover:bg-maple-700 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors">
+                        <span>OK, Got It</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- AUTHORITY APPROVED POP-UP MODAL (Shown to Applicant After Approval)   -->
+    <!-- ===================================================================== -->
+    <div id="authority-approved-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-emerald-200">
+            <div class="bg-gradient-to-r from-emerald-800 to-emerald-600 p-6 text-white relative">
+                <button type="button" onclick="acknowledgeApprovedNotification()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white transition-colors" aria-label="Acknowledge approval">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+                <div class="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center mb-3">
+                    <i data-lucide="badge-check" class="w-6 h-6 text-white"></i>
+                </div>
+                <span class="inline-block px-2.5 py-0.5 rounded bg-slate-950/25 text-white text-[11px] font-extrabold uppercase tracking-wider mb-1.5">
+                    Authority Decision
+                </span>
+                <h3 class="font-display text-2xl font-bold leading-snug">Approved by Authority</h3>
+            </div>
+
+            <div class="p-6 space-y-4">
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    Your application form request has been <strong>Approved by the Authority</strong>. You may now complete and submit your application form.
+                </p>
+
+                <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-2 text-xs">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-semibold text-emerald-900">Request Reference ID:</span>
+                        <span id="approved-modal-ref" class="font-mono font-extrabold text-emerald-950">REQ-000000</span>
+                    </div>
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-semibold text-emerald-900">Selected Trade:</span>
+                        <span id="approved-modal-trade" class="font-bold text-slate-900 text-right">Farm Worker</span>
+                    </div>
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-semibold text-emerald-900">Approved At:</span>
+                        <span id="approved-modal-time" class="font-medium text-emerald-900 text-right">—</span>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                    <button type="button" onclick="downloadFormRequestSlip()" class="flex-1 py-3 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors">
+                        <i data-lucide="download" class="w-4 h-4"></i>
+                        <span>Download Slip (.txt)</span>
+                    </button>
+                    <button type="button" onclick="acknowledgeApprovedNotification()" class="flex-1 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors">
+                        <span>Acknowledge & Continue</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- AUTHORITY PASSCODE MODAL (Passcode: 0022)                              -->
+    <!-- ===================================================================== -->
+    <div id="authority-auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-slate-200">
+            <div class="bg-gradient-to-r from-slate-900 to-maple-900 p-6 text-white relative">
+                <button type="button" onclick="closeAuthorityAuthModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors" aria-label="Close authority passcode modal">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+                <span class="inline-block px-2.5 py-0.5 rounded bg-white/15 text-maple-200 text-[11px] font-bold uppercase tracking-wider mb-2">
+                    Authority Desk Access
+                </span>
+                <h3 class="font-display text-2xl font-bold">Enter Authority Passcode</h3>
+                <p class="text-xs text-slate-300 mt-1">Enter passcode <strong class="font-mono text-white">0022</strong> to immediately open the Authority Desk.</p>
+            </div>
+
+            <form onsubmit="handleAuthorityPasscodeSubmit(event)" class="p-6 space-y-4">
+                <div>
+                    <label for="authority-passcode-input" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Enter Authority Passcode *</label>
+                    <input type="password" id="authority-passcode-input" oninput="handleAuthorityPasscodeInput(this.value)" required autocomplete="off" placeholder="••••" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-maple-600 outline-none text-base font-mono tracking-widest text-center">
+                </div>
+
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-slate-900 hover:bg-maple-700 text-white font-bold text-sm shadow-md transition-colors">
+                    Open Authority Desk
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- AUTHORITY REVIEW & APPROVAL DESK MODAL                                -->
+    <!-- ===================================================================== -->
+    <div id="authority-desk-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-5xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl border border-slate-200">
+            <div class="bg-slate-900 text-white px-6 py-5 flex items-center justify-between gap-4 shrink-0">
+                <div>
+                    <span class="inline-block px-2.5 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-extrabold uppercase tracking-wider mb-1">
+                        Authority Desk Unlocked
+                    </span>
+                    <h3 class="font-display text-xl sm:text-2xl font-bold">Form Requests Approval Queue</h3>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="renderAuthorityRequestsTable()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 flex items-center gap-1.5 transition-colors">
+                        <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                        <span>Refresh</span>
+                    </button>
+                    <button type="button" onclick="closeAuthorityDeskModal()" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors" aria-label="Close authority desk">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="p-6 overflow-y-auto space-y-4 flex-grow">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                    <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200">
+                        <span class="text-amber-800 font-semibold block">Pending Approval</span>
+                        <strong id="auth-count-pending" class="font-display text-2xl font-extrabold text-amber-950">0</strong>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+                        <span class="text-emerald-800 font-semibold block">Approved</span>
+                        <strong id="auth-count-approved" class="font-display text-2xl font-extrabold text-emerald-950">0</strong>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto border border-slate-200 rounded-2xl">
+                    <table class="w-full text-left border-collapse text-xs">
+                        <thead>
+                            <tr class="bg-slate-100 text-slate-700 uppercase tracking-wider border-b border-slate-200">
+                                <th class="py-3.5 px-4 font-bold">Request Ref</th>
+                                <th class="py-3.5 px-4 font-bold">Applicant</th>
+                                <th class="py-3.5 px-4 font-bold">Selected Trade</th>
+                                <th class="py-3.5 px-4 font-bold">Status</th>
+                                <th class="py-3.5 px-4 font-bold">Notify</th>
+                                <th class="py-3.5 px-4 font-bold text-right">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="authority-requests-tbody" class="divide-y divide-slate-200 bg-white"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const STORAGE_USERS_KEY = 'maplepath_users_v5';
+        const STORAGE_SESSION_KEY = 'maplepath_session_v5';
+        const STORAGE_SELECTED_TRADE_KEY = 'maplepath_selected_trade_v5';
+        const AUTHORITY_PASSCODE = '0022';
+        const OFFICE_CALL_LINE = '0599529895';
+
+        // Copy office call line to clipboard with fallback support
+        function copyOfficeCallLine() {
+            try {
+                if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+                    navigator.clipboard.writeText(OFFICE_CALL_LINE)
+                        .then(() => showToast(`Office call line ${OFFICE_CALL_LINE} copied.`, 'success'))
+                        .catch(() => fallbackCopyOfficeLine());
+                } else {
+                    fallbackCopyOfficeLine();
+                }
+            } catch {
+                fallbackCopyOfficeLine();
+            }
+        }
+
+        // Legacy clipboard copy fallback for restricted or iframe contexts
+        function fallbackCopyOfficeLine() {
+            try {
+                const tempInput = document.createElement('input');
+                tempInput.value = OFFICE_CALL_LINE;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                tempInput.remove();
+                showToast(`Office call line ${OFFICE_CALL_LINE} copied.`, 'success');
+            } catch {
+                showToast(`Office call line: ${OFFICE_CALL_LINE}`, 'info');
+            }
+        }
+
+        // 15 Canadian trade roles totaling 213 slots ($1500-$4500/mo salary)
+        const CANADA_TRADES = [
+            { sn: 1, trade: 'Farm Worker', qty: 10, salary: '$1500-$4500', category: 'Agriculture & Food' },
+            { sn: 2, trade: 'Fruits Farm Worker', qty: 10, salary: '$1500-$4500', category: 'Agriculture & Food' },
+            { sn: 3, trade: 'Butcher', qty: 7, salary: '$1500-$4500', category: 'Agriculture & Food' },
+            { sn: 4, trade: 'Caregiver', qty: 10, salary: '$1500-$4500', category: 'Hospitality & Care' },
+            { sn: 5, trade: 'Cleaner', qty: 15, salary: '$1500-$4500', category: 'Hospitality & Care' },
+            { sn: 6, trade: 'Driver', qty: 10, salary: '$1500-$4500', category: 'Industrial & Logistics' },
+            { sn: 7, trade: 'Factory Worker', qty: 20, salary: '$1500-$4500', category: 'Industrial & Logistics' },
+            { sn: 8, trade: 'Garment Worker', qty: 25, salary: '$1500-$4500', category: 'Industrial & Logistics' },
+            { sn: 9, trade: 'Housekeeper', qty: 10, salary: '$1500-$4500', category: 'Hospitality & Care' },
+            { sn: 10, trade: 'Office Girl / Boys', qty: 5, salary: '$1500-$4500', category: 'Services & Support' },
+            { sn: 11, trade: 'Packaging Helper', qty: 25, salary: '$1500-$4500', category: 'Industrial & Logistics' },
+            { sn: 12, trade: 'Storekeeper', qty: 15, salary: '$1500-$4500', category: 'Industrial & Logistics' },
+            { sn: 13, trade: 'Security Guard', qty: 16, salary: '$1500-$4500', category: 'Services & Support' },
+            { sn: 14, trade: 'Construction Worker', qty: 20, salary: '$1500-$4500', category: 'Industrial & Logistics' },
+            { sn: 15, trade: 'Waiter/Waitress', qty: 15, salary: '$1500-$4500', category: 'Hospitality & Care' }
+        ];
+
+        let activeTradeCategory = 'All';
+        let authMode = 'register';
+        let redirectToPortalAfterAuth = false;
+        let isUnlockingAuthority = false;
+
+        // Render Lucide icons safely
+        function refreshIcons() {
+            try {
+                if (typeof lucide !== 'undefined' && typeof lucide.createIcons === 'function') {
+                    lucide.createIcons();
+                }
+            } catch (err) {
+                console.warn('Lucide icon render skipped:', err);
+            }
+        }
+
+        // Escape strings placed inside inline onclick attributes
+        function escapeJSString(str) {
+            return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        }
+
+        // Initialize directory, salary estimator, and session UI
+        document.addEventListener('DOMContentLoaded', () => {
+            try {
+                populateTradeDropdown();
+                renderTradesDirectory();
+                updateSalaryEstimator(2500);
+                refreshIcons();
+                syncUIWithSession();
+            } catch (err) {
+                console.error('Initialization error:', err);
+            }
+        });
+
+        // Populate trade selector in the digital application form
+        function populateTradeDropdown() {
+            const portalSelect = document.getElementById('app-job-sector');
+            if (portalSelect) {
+                portalSelect.innerHTML = CANADA_TRADES.map(item =>
+                    `<option value="${item.trade}">${item.sn}. ${item.trade} (QTY: ${item.qty} | Salary: ${item.salary})</option>`
+                ).join('');
+            }
+        }
+
+        // Update category pill styling and re-filter trades
+        function setTradeCategoryFilter(category) {
+            activeTradeCategory = category;
+            document.querySelectorAll('.trade-cat-btn').forEach(btn => {
+                if (btn.getAttribute('data-cat') === category) {
+                    btn.className = 'trade-cat-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-maple-600 text-white shadow-sm transition-colors';
+                } else {
+                    btn.className = 'trade-cat-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:border-maple-300 transition-colors';
+                }
+            });
+            filterTradesDirectory();
+        }
+
+        // Reset search input and category pill
+        function resetTradeFilters() {
+            const searchInput = document.getElementById('trade-search-input');
+            if (searchInput) searchInput.value = '';
+            setTradeCategoryFilter('All');
+        }
+
+        // Apply active search query and category filter
+        function filterTradesDirectory() {
+            const query = (document.getElementById('trade-search-input')?.value || '').trim().toLowerCase();
+            renderTradesDirectory(query, activeTradeCategory);
+        }
+
+        // Render desktop table rows and mobile trade cards
+        function renderTradesDirectory(searchQuery = '', category = 'All') {
+            const tbody = document.getElementById('trades-table-body');
+            const mobileContainer = document.getElementById('trades-mobile-cards');
+            const emptyState = document.getElementById('trades-empty-state');
+            if (!tbody || !mobileContainer || !emptyState) return;
+
+            const filtered = CANADA_TRADES.filter(item => {
+                const matchesCat = category === 'All' || item.category === category;
+                const matchesQuery = !searchQuery ||
+                    item.trade.toLowerCase().includes(searchQuery) ||
+                    item.category.toLowerCase().includes(searchQuery) ||
+                    String(item.sn) === searchQuery;
+                return matchesCat && matchesQuery;
+            });
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = '';
+                mobileContainer.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+
+            tbody.innerHTML = filtered.map(item => `
+                <tr class="hover:bg-maple-50/40 transition-colors group">
+                    <td class="py-4 px-6 font-mono font-bold text-slate-500">#${String(item.sn).padStart(2, '0')}</td>
+                    <td class="py-4 px-6">
+                        <span class="font-display font-bold text-slate-900 text-base group-hover:text-maple-700 transition-colors">${item.trade}</span>
+                    </td>
+                    <td class="py-4 px-6">
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-medium">${item.category}</span>
+                    </td>
+                    <td class="py-4 px-6 text-center">
+                        <span class="inline-flex items-center justify-center px-3 py-1 rounded-full bg-maple-50 border border-maple-200 text-maple-800 font-bold text-xs">
+                            ${item.qty} Slots
+                        </span>
+                    </td>
+                    <td class="py-4 px-6">
+                        <span class="font-display font-extrabold text-emerald-700">${item.salary}</span>
+                        <span class="text-xs text-slate-400 block">per month</span>
+                    </td>
+                    <td class="py-4 px-6 text-right">
+                        <button type="button" onclick="applyForTrade('${escapeJSString(item.trade)}')" class="px-4 py-2 rounded-xl bg-maple-600 hover:bg-maple-700 text-white text-xs font-bold shadow-sm transition-all inline-flex items-center gap-1.5">
+                            <span>Apply for Trade</span>
+                            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+
+            mobileContainer.innerHTML = filtered.map(item => `
+                <div class="p-5 flex flex-col gap-3">
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <span class="text-[11px] font-mono font-bold text-slate-400">S.N #${String(item.sn).padStart(2, '0')} • ${item.category}</span>
+                            <h3 class="font-display font-bold text-lg text-slate-900">${item.trade}</h3>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full bg-maple-50 border border-maple-200 text-maple-800 font-bold text-xs shrink-0">
+                            QTY: ${item.qty}
+                        </span>
+                    </div>
+                    <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+                        <div>
+                            <span class="text-[11px] text-slate-500 block">Monthly Salary</span>
+                            <span class="font-display font-extrabold text-emerald-700 text-base">${item.salary}</span>
+                        </div>
+                        <button type="button" onclick="applyForTrade('${escapeJSString(item.trade)}')" class="px-4 py-2.5 rounded-xl bg-maple-600 hover:bg-maple-700 text-white text-xs font-bold shadow-sm">
+                            Apply for Trade
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            refreshIcons();
+        }
+
+        // Save selected trade and route to registration modal or portal
+        function applyForTrade(tradeName) {
+            try {
+                localStorage.setItem(STORAGE_SELECTED_TRADE_KEY, tradeName);
+            } catch (err) {
+                console.warn('Unable to save selected trade:', err);
+            }
+
+            const user = getCurrentUser();
+            if (!user) {
+                redirectToPortalAfterAuth = true;
+                openAuthModal('register', true, tradeName);
+            } else {
+                user.selectedTrade = tradeName;
+                updateCurrentUserRecord(user);
+                switchView('portal');
+                showToast(`Selected trade set to: ${tradeName}`, 'info');
+            }
+        }
+
+        // Update 30% first-year deduction estimator display
+        function updateSalaryEstimator(val) {
+            const gross = Number(val) || 2500;
+            const yr1Deduct = Math.round(gross * 0.30);
+            const yr1Net = gross - yr1Deduct;
+            const yr2Annual = gross * 12;
+
+            const fmt = (n) => '$' + n.toLocaleString('en-US');
+            document.getElementById('est-gross-display').innerHTML = `${fmt(gross)}<span class="text-xs font-normal text-slate-400">/mo</span>`;
+            document.getElementById('est-yr1-net').textContent = `${fmt(yr1Net)}/mo`;
+            document.getElementById('est-yr1-deduct').textContent = `${fmt(yr1Deduct)}/mo`;
+            document.getElementById('est-yr2-net').textContent = `${fmt(gross)}/mo`;
+            document.getElementById('est-yr2-annual').textContent = `${fmt(yr2Annual)}/yr`;
+        }
+
+        // Read accounts dictionary from localStorage
+        function getAllUsers() {
+            try {
+                const raw = localStorage.getItem(STORAGE_USERS_KEY);
+                const parsed = raw ? JSON.parse(raw) : {};
+                return parsed && typeof parsed === 'object' ? parsed : {};
+            } catch {
+                return {};
+            }
+        }
+
+        // Persist accounts dictionary to localStorage
+        function saveAllUsers(users) {
+            try {
+                localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(users));
+            } catch (err) {
+                console.error('Failed to save users to localStorage:', err);
+            }
+        }
+
+        // Retrieve active session applicant or null
+        function getCurrentUser() {
+            try {
+                const email = localStorage.getItem(STORAGE_SESSION_KEY);
+                if (!email) return null;
+                const users = getAllUsers();
+                return users[email] || null;
+            } catch {
+                return null;
+            }
+        }
+
+        // Save active applicant changes and sync header/portal UI
+        function updateCurrentUserRecord(updatedUser) {
+            if (!updatedUser || !updatedUser.email) return;
+            const users = getAllUsers();
+            users[updatedUser.email] = updatedUser;
+            saveAllUsers(users);
+            syncUIWithSession();
+        }
+
+        // Switch between Landing view and Applicant Account Portal view
+        function switchView(viewName) {
+            const landing = document.getElementById('view-landing');
+            const portal = document.getElementById('view-portal');
+            if (!landing || !portal) return;
+
+            landing.classList.add('hidden');
+            portal.classList.add('hidden');
+
+            const user = getCurrentUser();
+
+            if (viewName === 'portal') {
+                if (!user) {
+                    openAuthModal('login', false);
+                    landing.classList.remove('hidden');
+                    return;
+                }
+                renderPortalView(user);
+                portal.classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                landing.classList.remove('hidden');
+            }
+            refreshIcons();
+        }
+
+        // Navigate back to landing page section
+        function navigateToSection(sectionId) {
+            switchView('landing');
+            setTimeout(() => {
+                const el = document.getElementById(sectionId);
+                if (el) el.scrollIntoView({ behavior: 'smooth' });
+            }, 50);
+        }
+
+        // Handle Register & Request Form CTAs
+        function handleRequestFormCTA() {
+            const user = getCurrentUser();
+            if (!user) {
+                redirectToPortalAfterAuth = true;
+                openAuthModal('register', true);
+            } else {
+                switchView('portal');
+            }
+        }
+
+        // Open registration or sign-in modal
+        function openAuthModal(mode = 'register', showRedirectNotice = false, selectedTradeName = null) {
+            setAuthMode(mode);
+            const modal = document.getElementById('auth-modal');
+            const notice = document.getElementById('auth-redirect-notice');
+            const noticeText = document.getElementById('auth-redirect-text');
+            if (!modal) return;
+
+            if (showRedirectNotice && notice && noticeText) {
+                let tradeLabel = selectedTradeName;
+                if (!tradeLabel) {
+                    try {
+                        tradeLabel = localStorage.getItem(STORAGE_SELECTED_TRADE_KEY);
+                    } catch {
+                        tradeLabel = null;
+                    }
+                }
+                noticeText.innerHTML = tradeLabel
+                    ? `Selected Trade: <strong>${tradeLabel}</strong>. Register or sign in first to request your <strong>Application Form</strong>.`
+                    : `Please register or sign in first to request your <strong>Application Form</strong>.`;
+                notice.classList.remove('hidden');
+            } else if (notice) {
+                notice.classList.add('hidden');
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            refreshIcons();
+        }
+
+        // Close registration / sign-in modal
+        function closeAuthModal() {
+            const modal = document.getElementById('auth-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        // Switch between Register and Sign In mode
+        function setAuthMode(mode) {
+            authMode = mode === 'login' ? 'login' : 'register';
+            const regBtn = document.getElementById('tab-btn-register');
+            const logBtn = document.getElementById('tab-btn-login');
+            const regFields = document.getElementById('register-only-fields');
+            const title = document.getElementById('auth-modal-title');
+            const subtitle = document.getElementById('auth-modal-subtitle');
+            const submitBtn = document.getElementById('auth-submit-btn');
+            const nameInput = document.getElementById('reg-fullname');
+            const phoneInput = document.getElementById('reg-phone');
+
+            if (authMode === 'register') {
+                if (regBtn) regBtn.className = 'py-3.5 text-sm font-bold text-maple-700 border-b-2 border-maple-600 bg-white';
+                if (logBtn) logBtn.className = 'py-3.5 text-sm font-semibold text-slate-500 hover:text-slate-800';
+                if (regFields) regFields.classList.remove('hidden');
+                if (nameInput) nameInput.required = true;
+                if (phoneInput) phoneInput.required = true;
+                if (title) title.textContent = 'Create Applicant Account';
+                if (subtitle) subtitle.textContent = 'Register your details first to request your application form.';
+                if (submitBtn) submitBtn.textContent = 'Register & Continue to Form Request';
+            } else {
+                if (logBtn) logBtn.className = 'py-3.5 text-sm font-bold text-maple-700 border-b-2 border-maple-600 bg-white';
+                if (regBtn) regBtn.className = 'py-3.5 text-sm font-semibold text-slate-500 hover:text-slate-800';
+                if (regFields) regFields.classList.add('hidden');
+                if (nameInput) nameInput.required = false;
+                if (phoneInput) phoneInput.required = false;
+                if (title) title.textContent = 'Applicant Sign In';
+                if (subtitle) subtitle.textContent = 'Access your account to request and complete your application form.';
+                if (submitBtn) submitBtn.textContent = 'Sign In to Portal';
+            }
+        }
+
+        // Create account in localStorage or sign in, then open Applicant Account Portal
+        function handleAuthFormSubmit(e) {
+            if (e && typeof e.preventDefault === 'function') {
+                e.preventDefault();
+            }
+
+            const emailEl = document.getElementById('reg-email');
+            const passEl = document.getElementById('reg-password');
+            const nameEl = document.getElementById('reg-fullname');
+            const phoneEl = document.getElementById('reg-phone');
+
+            const email = (emailEl?.value || '').trim().toLowerCase();
+            const password = passEl?.value || '';
+
+            if (!email || !password || password.length < 6) {
+                showToast('Please enter a valid email and a password of at least 6 characters.', 'warning');
+                return;
+            }
+
+            const users = getAllUsers();
+            let savedTrade = CANADA_TRADES[0].trade;
+            try {
+                savedTrade = localStorage.getItem(STORAGE_SELECTED_TRADE_KEY) || CANADA_TRADES[0].trade;
+            } catch {
+                savedTrade = CANADA_TRADES[0].trade;
+            }
+
+            if (authMode === 'register') {
+                const fullName = (nameEl?.value || '').trim();
+                const phone = (phoneEl?.value || '').trim();
+
+                if (!fullName || !phone) {
+                    showToast('Please enter your full name and phone number to register.', 'warning');
+                    return;
+                }
+
+                if (users[email]) {
+                    showToast('An account with this email already exists. Please Sign In.', 'warning');
+                    setAuthMode('login');
+                    return;
+                }
+
+                const newUser = {
+                    fullName,
+                    email,
+                    phone,
+                    password,
+                    registeredAt: new Date().toISOString(),
+                    selectedTrade: savedTrade,
+                    formRequested: false,
+                    formRequestRef: null,
+                    requestedAt: null,
+                    approvalStatus: 'none',
+                    approvalTimestamp: null,
+                    unreadApprovalNotification: false,
+                    formSubmitted: false,
+                    applicationData: null
+                };
+
+                users[email] = newUser;
+                saveAllUsers(users);
+                try {
+                    localStorage.setItem(STORAGE_SESSION_KEY, email);
+                } catch (err) {
+                    console.warn('Unable to store session email:', err);
+                }
+
+                showToast('Account created. Opening Applicant Account.', 'success');
+            } else {
+                const existing = users[email];
+                if (!existing || existing.password !== password) {
+                    showToast('Invalid email or password. Please try again or register.', 'error');
+                    return;
+                }
+
+                try {
+                    localStorage.setItem(STORAGE_SESSION_KEY, email);
+                } catch (err) {
+                    console.warn('Unable to store session email:', err);
+                }
+
+                showToast('Active session started.', 'success');
+            }
+
+            const authForm = document.getElementById('auth-form');
+            if (authForm) authForm.reset();
+            closeAuthModal();
+            syncUIWithSession();
+            redirectToPortalAfterAuth = false;
+            switchView('portal');
+        }
+
+        // Sign out current session
+        function logoutUser() {
+            try {
+                localStorage.removeItem(STORAGE_SESSION_KEY);
+            } catch (err) {
+                console.warn('Unable to clear session:', err);
+            }
+            syncUIWithSession();
+            switchView('landing');
+            showToast('Signed out.', 'info');
+        }
+
+        // Sync header navigation using only generic labels ("Applicant Account" / "Active Session")
+        function syncUIWithSession() {
+            const user = getCurrentUser();
+            const loggedOutEl = document.getElementById('nav-logged-out');
+            const loggedInEl = document.getElementById('nav-logged-in');
+            if (!loggedOutEl || !loggedInEl) return;
+
+            if (user) {
+                loggedOutEl.classList.add('hidden');
+                loggedInEl.classList.remove('hidden');
+
+                const pill = document.getElementById('nav-status-pill');
+                if (pill) {
+                    if (user.approvalStatus === 'approved') {
+                        pill.textContent = 'Approved';
+                        pill.className = 'px-2 py-0.5 text-[10px] rounded-full bg-emerald-600 text-white uppercase';
+                    } else if (user.formRequested) {
+                        pill.textContent = 'Pending Approval';
+                        pill.className = 'px-2 py-0.5 text-[10px] rounded-full bg-amber-500 text-white uppercase';
+                    } else {
+                        pill.textContent = 'Active Session';
+                        pill.className = 'px-2 py-0.5 text-[10px] rounded-full bg-emerald-600 text-white uppercase';
+                    }
+                }
+            } else {
+                loggedOutEl.classList.remove('hidden');
+                loggedInEl.classList.add('hidden');
+            }
+        }
+
+        // Generate REQ-XXXXXX, save pending_approval request, enable .txt slip, and open pop-up modal
+        function requestApplicationForm() {
+            const user = getCurrentUser();
+            if (!user) {
+                openAuthModal('register', true);
+                return;
+            }
+
+            const chosenTrade = document.getElementById('app-job-sector')?.value || user.selectedTrade || CANADA_TRADES[0].trade;
+            user.selectedTrade = chosenTrade;
+            user.formRequested = true;
+            if (!user.formRequestRef) {
+                user.formRequestRef = 'REQ-' + Math.floor(100000 + Math.random() * 900000);
+            }
+            user.requestedAt = user.requestedAt || new Date().toISOString();
+            user.approvalStatus = 'pending_approval';
+            user.approvalTimestamp = null;
+            user.unreadApprovalNotification = false;
+
+            updateCurrentUserRecord(user);
+            renderPortalView(user);
+            openFormRequestPopup(user.formRequestRef, chosenTrade);
+        }
+
+        // Open Pending / Waiting for Approval from the Authority pop-up modal
+        function openFormRequestPopup(requestRef, tradeName) {
+            const popup = document.getElementById('form-request-popup');
+            if (!popup) return;
+
+            document.getElementById('popup-request-ref').textContent = requestRef || 'REQ-000000';
+            document.getElementById('popup-selected-trade').textContent = tradeName || CANADA_TRADES[0].trade;
+            popup.classList.remove('hidden');
+            popup.classList.add('flex');
+            refreshIcons();
+        }
+
+        // Close Pending / Waiting for Approval pop-up modal
+        function closeFormRequestPopup() {
+            const popup = document.getElementById('form-request-popup');
+            if (popup) {
+                popup.classList.add('hidden');
+                popup.classList.remove('flex');
+            }
+        }
+
+        // Open applicant approval notification pop-up modal
+        function openApprovedNotificationModal() {
+            const user = getCurrentUser();
+            const modal = document.getElementById('authority-approved-modal');
+            if (!user || !modal) return;
+
+            document.getElementById('approved-modal-ref').textContent = user.formRequestRef || 'REQ-000000';
+            document.getElementById('approved-modal-trade').textContent = user.selectedTrade || CANADA_TRADES[0].trade;
+            document.getElementById('approved-modal-time').textContent = user.approvalTimestamp
+                ? new Date(user.approvalTimestamp).toLocaleString()
+                : 'Just now';
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            refreshIcons();
+        }
+
+        // Acknowledge approval pop-up and mark notification read
+        function acknowledgeApprovedNotification() {
+            const modal = document.getElementById('authority-approved-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+
+            const user = getCurrentUser();
+            if (user && user.unreadApprovalNotification) {
+                user.unreadApprovalNotification = false;
+                updateCurrentUserRecord(user);
+            }
+        }
+
+        // Download application form request slip (.txt)
+        function downloadFormRequestSlip() {
+            const user = getCurrentUser();
+            if (!user || !user.formRequested) return;
+
+            try {
+                const statusLabel = user.approvalStatus === 'approved'
+                    ? 'Approved by Authority'
+                    : 'Pending / Waiting for Approval from the Authority';
+
+                const slipText = [
+                    'MAPLEPATH CANADA — APPLICATION FORM REQUEST SLIP',
+                    '====================================================',
+                    `Request Reference : ${user.formRequestRef}`,
+                    `Status            : ${statusLabel}`,
+                    `Selected Trade    : ${user.selectedTrade || CANADA_TRADES[0].trade}`,
+                    `Requested At      : ${user.requestedAt || new Date().toISOString()}`,
+                    `Approved At       : ${user.approvalTimestamp || 'Pending'}`,
+                    `Head Office       : Abelenkpe, near Canadian Visa Application Center`,
+                    `Office Call Line  : ${OFFICE_CALL_LINE}`,
+                    '===================================================='
+                ].join('\n');
+
+                const blob = new Blob([slipText], { type: 'text/plain;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = `${user.formRequestRef}-Application-Form-Request.txt`;
+                document.body.appendChild(link);
+                link.click();
+                link.remove();
+                URL.revokeObjectURL(url);
+            } catch (err) {
+                showToast('Unable to download request slip in this browser.', 'error');
+            }
+        }
+
+        // Render applicant portal view (never displays personal name or "Registered" label)
+        function renderPortalView(user) {
+            if (!user) return;
+            const status = user.approvalStatus || (user.formRequested ? 'pending_approval' : 'none');
+            const requestBadge = document.getElementById('portal-request-badge');
+            const requestDesc = document.getElementById('form-request-description');
+            const downloadSlipBtn = document.getElementById('download-slip-btn');
+            const trackerReqBox = document.getElementById('tracker-request-box');
+            const trackerReqText = document.getElementById('tracker-request-text');
+            const trackerReqPill = document.getElementById('tracker-request-pill');
+            const approvedBanner = document.getElementById('portal-approved-banner');
+
+            if (status === 'approved') {
+                requestBadge.innerHTML = `<span class="text-emerald-400">Active Session • Approved (${user.formRequestRef})</span>`;
+                requestDesc.innerHTML = `Form request <strong>${user.formRequestRef}</strong> is <strong>Approved by the Authority</strong>. Download your slip or complete your application form details below.`;
+                downloadSlipBtn.classList.remove('hidden');
+
+                if (approvedBanner) {
+                    approvedBanner.classList.remove('hidden');
+                    document.getElementById('approved-banner-ref').textContent = user.formRequestRef || 'REQ-000000';
+                    document.getElementById('approved-banner-time').textContent = user.approvalTimestamp
+                        ? `Approved: ${new Date(user.approvalTimestamp).toLocaleString()}`
+                        : '';
+                }
+
+                trackerReqBox.className = 'p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-between';
+                trackerReqText.textContent = `Approved • Ref: ${user.formRequestRef}`;
+                trackerReqPill.textContent = 'Approved';
+                trackerReqPill.className = 'px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-bold uppercase';
+
+                if (user.unreadApprovalNotification) {
+                    setTimeout(() => openApprovedNotificationModal(), 150);
+                }
+            } else if (user.formRequested) {
+                if (approvedBanner) approvedBanner.classList.add('hidden');
+                requestBadge.innerHTML = `<span class="text-amber-400">Active Session • Pending Approval (${user.formRequestRef})</span>`;
+                requestDesc.innerHTML = `Form request <strong>${user.formRequestRef}</strong> is <strong>Pending / Waiting for Approval from the Authority</strong>. Download your request slip or complete your application form details below.`;
+                downloadSlipBtn.classList.remove('hidden');
+
+                trackerReqBox.className = 'p-3.5 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-between';
+                trackerReqText.textContent = `Pending Approval • Ref: ${user.formRequestRef}`;
+                trackerReqPill.textContent = 'Pending Approval';
+                trackerReqPill.className = 'px-2.5 py-0.5 rounded-full bg-amber-500 text-white text-[10px] font-bold uppercase';
+            } else {
+                if (approvedBanner) approvedBanner.classList.add('hidden');
+                requestBadge.innerHTML = `<span class="text-emerald-400">Active Session • Form Ready to Request</span>`;
+                requestDesc.innerHTML = `Click <strong>Request Application Form</strong> to generate your request reference and view the pending authority approval status.`;
+                downloadSlipBtn.classList.add('hidden');
+
+                trackerReqBox.className = 'p-3.5 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-between';
+                trackerReqText.textContent = 'Click "Request Application Form"';
+                trackerReqPill.textContent = 'Form Ready';
+                trackerReqPill.className = 'px-2.5 py-0.5 rounded-full bg-amber-500 text-white text-[10px] font-bold uppercase';
+            }
+
+            let savedTrade = CANADA_TRADES[0].trade;
+            try {
+                savedTrade = localStorage.getItem(STORAGE_SELECTED_TRADE_KEY) || CANADA_TRADES[0].trade;
+            } catch {
+                savedTrade = CANADA_TRADES[0].trade;
+            }
+            const defaultTrade = user.selectedTrade || savedTrade;
+            const jobSectorSelect = document.getElementById('app-job-sector');
+            if (jobSectorSelect) jobSectorSelect.value = defaultTrade;
+
+            if (user.formSubmitted && user.applicationData) {
+                const data = user.applicationData;
+                document.getElementById('app-dob').value = data.dob || '';
+                document.getElementById('app-city').value = data.city || '';
+                document.getElementById('app-passport-status').value = data.passportStatus || 'valid';
+                document.getElementById('app-passport-number').value = data.passportNumber || '';
+                if (jobSectorSelect) jobSectorSelect.value = data.jobSector || defaultTrade;
+                document.getElementById('app-english-confirm').checked = true;
+                document.getElementById('app-kin-name').value = data.kinName || '';
+                document.getElementById('app-kin-phone').value = data.kinPhone || '';
+                handlePassportStatusChange();
+
+                document.getElementById('form-submission-badge').textContent = 'Submitted';
+                document.getElementById('form-submission-badge').className = 'px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold';
+                document.getElementById('submit-digital-form-btn').textContent = 'Update Application Details';
+
+                document.getElementById('tracker-form-box').className = 'p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-between';
+                document.getElementById('tracker-form-subtext').textContent = `Trade: ${data.jobSector}`;
+                document.getElementById('tracker-form-pill').textContent = 'Completed';
+                document.getElementById('tracker-form-pill').className = 'px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-bold uppercase';
+
+                if (data.passportStatus === 'valid') {
+                    document.getElementById('tracker-passport-box').className = 'p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-between';
+                    document.getElementById('tracker-passport-subtext').textContent = `Valid Passport (${data.passportNumber})`;
+                    document.getElementById('tracker-passport-pill').textContent = 'Verified';
+                    document.getElementById('tracker-passport-pill').className = 'px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-bold uppercase';
+                } else {
+                    document.getElementById('tracker-passport-box').className = 'p-3.5 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-between';
+                    document.getElementById('tracker-passport-subtext').textContent = 'Delayed — Company will assist with processing';
+                    document.getElementById('tracker-passport-pill').textContent = 'Delayed';
+                    document.getElementById('tracker-passport-pill').className = 'px-2.5 py-0.5 rounded-full bg-amber-500 text-white text-[10px] font-bold uppercase';
+                }
+            } else {
+                handlePassportStatusChange();
+            }
+
+            refreshIcons();
+        }
+
+        // Toggle passport input and delay alert based on passport status
+        function handlePassportStatusChange() {
+            const status = document.getElementById('app-passport-status')?.value || 'valid';
+            const numGroup = document.getElementById('passport-number-group');
+            const numInput = document.getElementById('app-passport-number');
+            const delayAlert = document.getElementById('passport-delay-alert');
+
+            if (status === 'valid') {
+                if (numGroup) numGroup.classList.remove('hidden');
+                if (numInput) numInput.required = true;
+                if (delayAlert) delayAlert.classList.add('hidden');
+            } else {
+                if (numGroup) numGroup.classList.add('hidden');
+                if (numInput) numInput.required = false;
+                if (delayAlert) delayAlert.classList.remove('hidden');
+            }
+            refreshIcons();
+        }
+
+        // Save digital application form details
+        function submitDigitalApplication(e) {
+            if (e && typeof e.preventDefault === 'function') {
+                e.preventDefault();
+            }
+            const user = getCurrentUser();
+            if (!user) return;
+
+            const passportStatus = document.getElementById('app-passport-status')?.value || 'valid';
+            const passportNumber = (document.getElementById('app-passport-number')?.value || '').trim();
+
+            if (passportStatus === 'valid' && !passportNumber) {
+                showToast('Please enter your valid passport number.', 'warning');
+                return;
+            }
+
+            if (!user.formRequested) {
+                user.formRequested = true;
+                user.formRequestRef = user.formRequestRef || ('REQ-' + Math.floor(100000 + Math.random() * 900000));
+                user.requestedAt = user.requestedAt || new Date().toISOString();
+                user.approvalStatus = user.approvalStatus && user.approvalStatus !== 'none' ? user.approvalStatus : 'pending_approval';
+            }
+
+            user.formSubmitted = true;
+            user.applicationData = {
+                dob: document.getElementById('app-dob')?.value || '',
+                city: (document.getElementById('app-city')?.value || '').trim(),
+                passportStatus,
+                passportNumber: passportStatus === 'valid' ? passportNumber : 'N/A (Company Assistance)',
+                jobSector: document.getElementById('app-job-sector')?.value || CANADA_TRADES[0].trade,
+                englishConfirmed: Boolean(document.getElementById('app-english-confirm')?.checked),
+                kinName: (document.getElementById('app-kin-name')?.value || '').trim(),
+                kinPhone: (document.getElementById('app-kin-phone')?.value || '').trim(),
+                submittedAt: new Date().toISOString()
+            };
+
+            updateCurrentUserRecord(user);
+            renderPortalView(user);
+            showToast('Application form details saved.', 'success');
+        }
+
+        // Open Authority Desk passcode modal
+        function openAuthorityAuthModal() {
+            isUnlockingAuthority = false;
+            const modal = document.getElementById('authority-auth-modal');
+            const input = document.getElementById('authority-passcode-input');
+            if (input) input.value = '';
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+            refreshIcons();
+            setTimeout(() => {
+                if (input) input.focus();
+            }, 50);
+        }
+
+        // Close Authority Desk passcode modal
+        function closeAuthorityAuthModal() {
+            const modal = document.getElementById('authority-auth-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        // Immediately unlock and open Authority Desk as soon as passcode '0022' is entered
+        function handleAuthorityPasscodeInput(val) {
+            if (isUnlockingAuthority) return;
+            if (String(val || '').trim() === AUTHORITY_PASSCODE) {
+                isUnlockingAuthority = true;
+                closeAuthorityAuthModal();
+                openAuthorityDeskModal();
+                showToast('Authority Desk unlocked.', 'success');
+            }
+        }
+
+        // Handle explicit submit of passcode '0022'
+        function handleAuthorityPasscodeSubmit(e) {
+            if (e && typeof e.preventDefault === 'function') {
+                e.preventDefault();
+            }
+            const entered = (document.getElementById('authority-passcode-input')?.value || '').trim();
+            if (entered === AUTHORITY_PASSCODE) {
+                isUnlockingAuthority = true;
+                closeAuthorityAuthModal();
+                openAuthorityDeskModal();
+                showToast('Authority Desk unlocked.', 'success');
+            } else {
+                showToast('Invalid passcode.', 'error');
+            }
+        }
+
+        // Open Authority Desk queue modal
+        function openAuthorityDeskModal() {
+            const modal = document.getElementById('authority-desk-modal');
+            if (!modal) return;
+            renderAuthorityRequestsTable();
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            refreshIcons();
+        }
+
+        // Close Authority Desk queue modal
+        function closeAuthorityDeskModal() {
+            const modal = document.getElementById('authority-desk-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        // Render all requested forms in the Authority Desk queue
+        function renderAuthorityRequestsTable() {
+            const users = getAllUsers();
+            const requests = Object.values(users).filter(u => u && u.formRequested);
+
+            let pendingCount = 0;
+            let approvedCount = 0;
+
+            requests.forEach(u => {
+                if (u.approvalStatus === 'approved') approvedCount++;
+                else pendingCount++;
+            });
+
+            document.getElementById('auth-count-pending').textContent = String(pendingCount);
+            document.getElementById('auth-count-approved').textContent = String(approvedCount);
+
+            const tbody = document.getElementById('authority-requests-tbody');
+            if (!tbody) return;
+
+            if (requests.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="py-8 px-4 text-center text-slate-500">
+                            No application form requests have been submitted yet.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = requests.map(u => {
+                const isApproved = u.approvalStatus === 'approved';
+                const safeEmail = encodeURIComponent(u.email);
+                const refId = u.formRequestRef || 'REQ-000000';
+                const tradeName = u.selectedTrade || CANADA_TRADES[0].trade;
+                const msgText = encodeURIComponent(`MaplePath Canada Update: Request ${refId} (${tradeName}) status is ${isApproved ? 'Approved' : 'Pending Approval'}.`);
+                const cleanPhone = String(u.phone || '').replace(/[^\d]/g, '');
+
+                const statusBadge = isApproved
+                    ? `<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold uppercase text-[10px]">Approved</span>`
+                    : `<span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 font-bold uppercase text-[10px]">Pending Approval</span>`;
+
+                const notifyLinks = `
+                    <div class="flex items-center gap-1.5">
+                        <a href="mailto:${encodeURIComponent(u.email || '')}?subject=${encodeURIComponent('MaplePath Canada Application Status - ' + refId)}&body=${msgText}" class="px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-[10px]">Email</a>
+                        <a href="sms:${encodeURIComponent(u.phone || '')}?body=${msgText}" class="px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-[10px]">SMS</a>
+                        <a href="https://wa.me/${cleanPhone}?text=${msgText}" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-semibold text-[10px]">WhatsApp</a>
+                    </div>
+                `;
+
+                const actionBtn = isApproved
+                    ? `<span class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold text-[11px]">Approved</span>`
+                    : `<button type="button" onclick="approveFormRequest('${safeEmail}')" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] shadow-sm transition-colors">Approve</button>`;
+
+                return `
+                    <tr class="hover:bg-slate-50/80">
+                        <td class="py-3.5 px-4 font-mono font-bold text-slate-900">${refId}</td>
+                        <td class="py-3.5 px-4">
+                            <div class="font-semibold text-slate-900">${u.fullName || 'Applicant'}</div>
+                            <div class="text-[11px] text-slate-500">${u.email || ''} • ${u.phone || ''}</div>
+                        </td>
+                        <td class="py-3.5 px-4 font-semibold text-slate-800">${tradeName}</td>
+                        <td class="py-3.5 px-4">${statusBadge}</td>
+                        <td class="py-3.5 px-4">${notifyLinks}</td>
+                        <td class="py-3.5 px-4 text-right">${actionBtn}</td>
+                    </tr>
+                `;
+            }).join('');
+
+            refreshIcons();
+        }
+
+        // Approve a form request ('approved'), record approval timestamp, and trigger applicant approval pop-up
+        function approveFormRequest(encodedEmail) {
+            const email = decodeURIComponent(encodedEmail);
+            const users = getAllUsers();
+            const targetUser = users[email];
+            if (!targetUser) return;
+
+            targetUser.approvalStatus = 'approved';
+            targetUser.approvalTimestamp = new Date().toISOString();
+            targetUser.unreadApprovalNotification = true;
+
+            users[email] = targetUser;
+            saveAllUsers(users);
+
+            const currentSessionUser = getCurrentUser();
+            if (currentSessionUser && currentSessionUser.email === email) {
+                syncUIWithSession();
+                renderPortalView(users[email]);
+            }
+
+            renderAuthorityRequestsTable();
+            showToast(`Approved ${targetUser.formRequestRef}.`, 'success');
+        }
+
+        // Display non-blocking toast message
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+
+            const toast = document.createElement('div');
+            const colors = {
+                success: 'bg-emerald-950 text-white border-emerald-700',
+                error: 'bg-maple-950 text-white border-maple-700',
+                warning: 'bg-amber-950 text-white border-amber-600',
+                info: 'bg-slate-900 text-white border-slate-700'
+            };
+
+            toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3.5 rounded-2xl border shadow-xl text-xs sm:text-sm font-medium transition-all duration-300 transform translate-y-2 opacity-0 ${colors[type] || colors.info}`;
+            toast.innerHTML = `<span class="flex-1">${message}</span>`;
+
+            container.appendChild(toast);
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 4000);
+        }
+    </script>
+</body>
+</html>
